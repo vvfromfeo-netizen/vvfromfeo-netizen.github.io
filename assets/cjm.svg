@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F5F5F7"/>
+  <rect x="40" y="40" width="720" height="80" rx="8" fill="#E5E5EA"/>
+  <rect x="40" y="140" width="340" height="180" rx="8" fill="#E5E5EA"/>
+  <rect x="400" y="140" width="360" height="180" rx="8" fill="#E5E5EA"/>
+  <rect x="40" y="340" width="720" height="220" rx="8" fill="#E5E5EA"/>
+  <text x="400" y="300" text-anchor="middle"
+        font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif"
+        font-size="28" fill="#5A5A5A">CJM — карта пути пользователя</text>
+</svg>
