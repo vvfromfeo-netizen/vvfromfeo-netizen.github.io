@@ -1,6 +1,14 @@
 (function () {
   "use strict";
 
+  var root = document.documentElement;
+  var supportsObserver = "IntersectionObserver" in window;
+  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (supportsObserver) root.classList.remove("no-js");
+  else root.classList.add("no-observer");
+
+  /* ============ Burger menu ============ */
   var burger = document.getElementById("burger");
   var nav = document.getElementById("nav");
 
@@ -10,65 +18,73 @@
     burger.setAttribute("aria-expanded", "false");
     burger.setAttribute("aria-label", "Открыть меню");
   }
-
   function openMenu() {
     if (!nav || !burger) return;
     nav.classList.add("open");
     burger.setAttribute("aria-expanded", "true");
     burger.setAttribute("aria-label", "Закрыть меню");
   }
-
   if (burger && nav) {
     burger.addEventListener("click", function () {
       if (nav.classList.contains("open")) closeMenu();
       else openMenu();
     });
-
     Array.prototype.forEach.call(nav.querySelectorAll("a"), function (link) {
       link.addEventListener("click", closeMenu);
     });
-
     document.addEventListener("click", function (e) {
       if (!nav.classList.contains("open")) return;
       if (nav.contains(e.target) || burger.contains(e.target)) return;
       closeMenu();
     });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeMenu();
-    });
   }
 
-  var caseHeads = document.querySelectorAll(".case__head");
-  Array.prototype.forEach.call(caseHeads, function (head) {
+  /* ============ Accordion ============ */
+  var caseHeads = Array.prototype.slice.call(document.querySelectorAll(".case__head"));
+
+  function closeCase(head) {
+    if (!head) return;
+    head.setAttribute("aria-expanded", "false");
+    var icon = head.querySelector(".case__icon");
+    if (icon) icon.textContent = "+";
+    var bodyId = head.getAttribute("aria-controls");
+    var body = bodyId ? document.getElementById(bodyId) : null;
+    if (body) body.style.maxHeight = "0";
+  }
+  function openCase(head) {
+    if (!head) return;
+    head.setAttribute("aria-expanded", "true");
+    var icon = head.querySelector(".case__icon");
+    if (icon) icon.textContent = "−";
+    var bodyId = head.getAttribute("aria-controls");
+    var body = bodyId ? document.getElementById(bodyId) : null;
+    if (body) body.style.maxHeight = body.scrollHeight + "px";
+  }
+
+  caseHeads.forEach(function (head) {
     head.addEventListener("click", function () {
-      var bodyId = head.getAttribute("aria-controls");
-      var body = bodyId ? document.getElementById(bodyId) : null;
-      if (!body) return;
       var isOpen = head.getAttribute("aria-expanded") === "true";
-
-      Array.prototype.forEach.call(caseHeads, function (other) {
-        if (other === head) return;
-        other.setAttribute("aria-expanded", "false");
-        var icon = other.querySelector(".case__icon");
-        if (icon) icon.textContent = "+";
-        var otherId = other.getAttribute("aria-controls");
-        var otherBody = otherId ? document.getElementById(otherId) : null;
-        if (otherBody) otherBody.style.maxHeight = "0";
+      caseHeads.forEach(function (other) {
+        if (other !== head) closeCase(other);
       });
-
-      if (isOpen) {
-        head.setAttribute("aria-expanded", "false");
-        var icon = head.querySelector(".case__icon");
-        if (icon) icon.textContent = "+";
-        body.style.maxHeight = "0";
-      } else {
-        head.setAttribute("aria-expanded", "true");
-        var icon2 = head.querySelector(".case__icon");
-        if (icon2) icon2.textContent = "−";
-        body.style.maxHeight = body.scrollHeight + "px";
-      }
+      if (isOpen) closeCase(head);
+      else openCase(head);
     });
+  });
+
+  document.addEventListener("click", function (e) {
+    var openHead = document.querySelector('.case__head[aria-expanded="true"]');
+    if (!openHead) return;
+    var caseEl = openHead.closest(".case");
+    if (caseEl && caseEl.contains(e.target)) return;
+    closeCase(openHead);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var openHead = document.querySelector('.case__head[aria-expanded="true"]');
+    if (openHead) closeCase(openHead);
+    closeMenu();
   });
 
   window.addEventListener("resize", function () {
@@ -79,4 +95,170 @@
       if (body) body.style.maxHeight = body.scrollHeight + "px";
     }
   });
+
+  /* ============ Reveal on scroll (stagger) ============ */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+
+  function staggerReveal(section) {
+    var items = Array.prototype.slice.call(section.querySelectorAll("[data-reveal]"));
+    items.forEach(function (el, i) {
+      setTimeout(function () {
+        el.classList.add("is-visible");
+      }, i * 70);
+    });
+  }
+
+  if (supportsObserver && !prefersReduced) {
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var section = entry.target;
+        var directReveals = Array.prototype.slice.call(
+          section.querySelectorAll(":scope > [data-reveal]")
+        );
+        if (directReveals.length) {
+          directReveals.forEach(function (el, i) {
+            setTimeout(function () { el.classList.add("is-visible"); }, i * 70);
+          });
+        } else {
+          staggerReveal(section);
+        }
+        sectionObserver.unobserve(section);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll("main > section").forEach(function (section) {
+      sectionObserver.observe(section);
+    });
+    revealEls.forEach(function (el) {
+      if (!el.closest("main > section")) el.classList.add("is-visible");
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* ============ Count-up stats ============ */
+  var countEls = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function runCount(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var prefix = el.getAttribute("data-prefix") || "";
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (prefersReduced) {
+      el.textContent = prefix + target + suffix;
+      return;
+    }
+    var duration = 800;
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var value = Math.round(easeOut(progress) * target);
+      el.textContent = prefix + value + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (countEls.length) {
+    if (supportsObserver && !prefersReduced) {
+      var countObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          runCount(entry.target);
+          countObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.5 });
+      countEls.forEach(function (el) { countObserver.observe(el); });
+    } else {
+      countEls.forEach(runCount);
+    }
+  }
+
+  /* ============ Sticky header shadow ============ */
+  var header = document.getElementById("header");
+  function onScrollHeader() {
+    if (!header) return;
+    if (window.scrollY > 20) header.classList.add("header--scrolled");
+    else header.classList.remove("header--scrolled");
+  }
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
+  onScrollHeader();
+
+  /* ============ Scroll-spy ============ */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
+  var spyTargets = navLinks
+    .map(function (link) {
+      var id = link.getAttribute("href");
+      if (!id || id.charAt(0) !== "#") return null;
+      var el = document.getElementById(id.slice(1));
+      return el ? { link: link, el: el } : null;
+    })
+    .filter(Boolean);
+
+  function setActive(id) {
+    navLinks.forEach(function (link) {
+      if (link.getAttribute("href") === "#" + id) link.classList.add("is-active");
+      else link.classList.remove("is-active");
+    });
+  }
+
+  if (supportsObserver && spyTargets.length) {
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { threshold: 0.3, rootMargin: "-20% 0px -50% 0px" });
+    spyTargets.forEach(function (t) { spyObserver.observe(t.el); });
+  }
+
+  /* ============ Back-to-top ============ */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    toTop.hidden = false;
+    function onScrollTop() {
+      if (window.scrollY > 600) toTop.classList.add("is-visible");
+      else toTop.classList.remove("is-visible");
+    }
+    window.addEventListener("scroll", onScrollTop, { passive: true });
+    toTop.addEventListener("click", function (e) {
+      e.preventDefault();
+      var top = document.getElementById("top");
+      if (top) top.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+      else window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+    onScrollTop();
+  }
+
+  /* ============ Copy email ============ */
+  var emailLink = document.querySelector('a[href^="mailto:v.v.fromfeo@gmail.com"]');
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast() {
+    if (!toast) return;
+    toast.hidden = false;
+    requestAnimationFrame(function () { toast.classList.add("is-visible"); });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2000);
+  }
+
+  if (emailLink) {
+    emailLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      var email = "v.v.fromfeo@gmail.com";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showToast).catch(function () {
+          window.location.href = "mailto:" + email;
+        });
+      } else {
+        window.location.href = "mailto:" + email;
+      }
+    });
+  }
 })();

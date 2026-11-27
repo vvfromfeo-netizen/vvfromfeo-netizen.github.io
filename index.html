@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,7 +47,7 @@
             <p class="hero__text">Помогаю бизнесу находить точки роста в процессах — и довожу требования до работающего продукта.</p>
             <div class="hero__actions">
               <a class="btn btn--secondary" href="#cases">Смотреть кейсы</a>
-              <a class="btn btn--accent" href="https://hh.ru/resume/d55b49afff0ba1971a0039ed1f575734627568" target="_blank" rel="noopener">Скачать резюме</a>
+              <a class="btn btn--accent hero__pulse" href="https://hh.ru/resume/d55b49afff0ba1971a0039ed1f575734627568" target="_blank" rel="noopener">Скачать резюме</a>
             </div>
           </div>
         </div>
@@ -55,20 +55,20 @@
 
       <section class="section stats" aria-label="Ключевые показатели">
         <div class="container stats__grid">
-          <div class="stat">
-            <div class="stat__num">10+ лет</div>
+          <div class="stat" data-reveal>
+            <div class="stat__num"><span data-count="10" data-suffix="+ лет">0</span></div>
             <div class="stat__label">Опыт в бизнесе и руководстве</div>
           </div>
-          <div class="stat">
-            <div class="stat__num">4</div>
+          <div class="stat" data-reveal>
+            <div class="stat__num"><span data-count="4">0</span></div>
             <div class="stat__label">Кейса в портфолио</div>
           </div>
-          <div class="stat">
-            <div class="stat__num">5 → 1 день</div>
+          <div class="stat" data-reveal>
+            <div class="stat__num"><span class="stat__static">5 → </span><span data-count="1" data-suffix=" день">0</span></div>
             <div class="stat__label">Закрытие месяца после внедрения ERP</div>
           </div>
-          <div class="stat">
-            <div class="stat__num">−15%</div>
+          <div class="stat" data-reveal>
+            <div class="stat__num"><span data-count="15" data-prefix="−" data-suffix="%">0</span></div>
             <div class="stat__label">Просроченная дебиторская задолженность</div>
           </div>
         </div>
@@ -89,7 +89,7 @@
         <div class="container">
           <h2 class="section__title" id="skills-title">Навыки</h2>
           <div class="skills__groups">
-            <div class="skill-group">
+            <div class="skill-group" data-reveal>
               <h3 class="skill-group__title">Моделирование и требования</h3>
               <ul class="tags">
                 <li class="tag">BPMN</li>
@@ -103,7 +103,7 @@
                 <li class="tag">описание бизнес-процессов</li>
               </ul>
             </div>
-            <div class="skill-group">
+            <div class="skill-group" data-reveal>
               <h3 class="skill-group__title">Инструменты</h3>
               <ul class="tags">
                 <li class="tag">Miro</li>
@@ -114,7 +114,7 @@
                 <li class="tag">1С:УНФ</li>
               </ul>
             </div>
-            <div class="skill-group">
+            <div class="skill-group" data-reveal>
               <h3 class="skill-group__title">Методологии</h3>
               <ul class="tags">
                 <li class="tag">Agile</li>
@@ -122,7 +122,7 @@
                 <li class="tag">Waterfall</li>
               </ul>
             </div>
-            <div class="skill-group">
+            <div class="skill-group" data-reveal>
               <h3 class="skill-group__title">Внедрение и коммуникация</h3>
               <ul class="tags">
                 <li class="tag">управление стейкхолдерами</li>
@@ -132,7 +132,7 @@
                 <li class="tag">обучение персонала</li>
               </ul>
             </div>
-            <div class="skill-group">
+            <div class="skill-group" data-reveal>
               <h3 class="skill-group__title">AI-инструменты</h3>
               <ul class="tags">
                 <li class="tag">bolt.new</li>
@@ -149,7 +149,7 @@
         <div class="container">
           <h2 class="section__title" id="career-title">Карьера</h2>
           <ol class="timeline">
-            <li class="timeline__item">
+            <li class="timeline__item" data-reveal>
               <div class="timeline__dot"></div>
               <article class="timeline__card">
                 <div class="timeline__period">Май 2025 — настоящее время</div>
@@ -157,7 +157,7 @@
                 <p class="timeline__text">Веб-система для НКО, Telegram-боты, хакатон Samokat. Подробности — в разделе <a href="#cases">«Кейсы»</a>.</p>
               </article>
             </li>
-            <li class="timeline__item">
+            <li class="timeline__item" data-reveal>
               <div class="timeline__dot"></div>
               <article class="timeline__card">
                 <div class="timeline__period">2016 — 2025</div>
@@ -171,7 +171,7 @@
                 </ul>
               </article>
             </li>
-            <li class="timeline__item">
+            <li class="timeline__item" data-reveal>
               <div class="timeline__dot"></div>
               <article class="timeline__card">
                 <div class="timeline__period">2013 — 2016</div>
@@ -185,7 +185,7 @@
                 </ul>
               </article>
             </li>
-            <li class="timeline__item">
+            <li class="timeline__item" data-reveal>
               <div class="timeline__dot"></div>
               <article class="timeline__card">
                 <div class="timeline__period">2013</div>
@@ -201,7 +201,7 @@
         <div class="container">
           <h2 class="section__title" id="cases-title">Кейсы</h2>
           <div class="cases__list">
-            <article class="case" id="case-1">
+            <article class="case" id="case-1" data-reveal>
               <button class="case__head" type="button" aria-expanded="false" aria-controls="case-1-body">
                 <div class="case__head-text">
                   <h3 class="case__title">Веб-система для НКО</h3>
@@ -230,7 +230,7 @@
               </div>
             </article>
 
-            <article class="case" id="case-2">
+            <article class="case" id="case-2" data-reveal>
               <button class="case__head" type="button" aria-expanded="false" aria-controls="case-2-body">
                 <div class="case__head-text">
                   <h3 class="case__title">Telegram-бот для автоматизации расчётов (арендодатель ↔ арендатор)</h3>
@@ -257,7 +257,7 @@
               </div>
             </article>
 
-            <article class="case" id="case-3">
+            <article class="case" id="case-3" data-reveal>
               <button class="case__head" type="button" aria-expanded="false" aria-controls="case-3-body">
                 <div class="case__head-text">
                   <h3 class="case__title">Telegram-бот-консьерж для сети мини-отелей</h3>
@@ -284,7 +284,7 @@
               </div>
             </article>
 
-            <article class="case" id="case-4">
+            <article class="case" id="case-4" data-reveal>
               <button class="case__head" type="button" aria-expanded="false" aria-controls="case-4-body">
                 <div class="case__head-text">
                   <h3 class="case__title">Хакатон Samokat: поиск рецептов по продуктам в холодильнике</h3>
@@ -346,6 +346,11 @@
         </nav>
       </div>
     </footer>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Наверх" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V19h-2V8.8L6.4 13.4 5 12z" fill="currentColor"/></svg>
+    </button>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>Скопировано</div>
 
     <script type="module" src="/script.js"></script>
   </body>
