@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2C2C34" />
-    <meta name="description" content="Портфолио бизнес-аналитика с техническим бэкграундом: 4 кейса с CJM, USM, BPMN и MoSCoW, прототипы, работающие Telegram-боты. 10 лет в бизнесе и руководстве." />
+    <meta name="description" content="Портфолио бизнес-аналитика с техническим бэкграундом: 5 кейсов с CJM, USM, BPMN, ТЗ по ГОСТ 34, прототипы, работающие Telegram-боты. 10 лет в бизнесе и руководстве." />
     <meta property="og:title" content="Вадим Пронский — бизнес-аналитик | Портфолио" />
-    <meta property="og:description" content="Портфолио бизнес-аналитика с техническим бэкграундом: 4 кейса с CJM, USM, BPMN и MoSCoW, прототипы, работающие Telegram-боты. 10 лет в бизнесе и руководстве." />
+    <meta property="og:description" content="Портфолио бизнес-аналитика с техническим бэкграундом: 5 кейсов с CJM, USM, BPMN, ТЗ по ГОСТ 34, прототипы, работающие Telegram-боты. 10 лет в бизнесе и руководстве." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/og-image.svg" />
     <meta property="og:locale" content="ru_RU" />
@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
     <!-- Yandex.Metrika counter: вставить код счётчика здесь -->
     <title>Вадим Пронский — бизнес-аналитик | Портфолио</title>
   </head>
@@ -22,13 +23,15 @@
       <div class="container header__inner">
         <a class="header__brand" href="#top">Вадим Пронский</a>
         <nav class="nav" id="nav" aria-label="Основная навигация">
-          <a class="nav__link" href="#about">О себе</a>
           <a class="nav__link" href="#skills">Навыки</a>
-          <a class="nav__link" href="#career">Карьера</a>
           <a class="nav__link" href="#cases">Кейсы</a>
+          <a class="nav__link" href="#about">О себе</a>
+          <a class="nav__link" href="#career">Карьера</a>
           <a class="nav__link" href="#contacts">Контакты</a>
         </nav>
-        <a class="btn btn--accent header__resume" href="https://hh.ru/resume/d55b49afff0ba1971a0039ed1f575734627568" target="_blank" rel="noopener">Скачать резюме</a>
+        <div class="header__actions">
+          <a class="btn btn--accent header__resume" href="https://hh.ru/resume/d55b49afff0ba1971a0039ed1f575734627568" target="_blank" rel="noopener">Скачать резюме</a>
+        </div>
         <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
           <span class="burger__bar"></span>
           <span class="burger__bar"></span>
@@ -60,8 +63,8 @@
             <div class="stat__label">Опыт в бизнесе и руководстве</div>
           </div>
           <div class="stat" data-reveal>
-            <div class="stat__num"><span data-count="4">0</span></div>
-            <div class="stat__label">Кейса в портфолио</div>
+            <div class="stat__num"><span data-count="5">0</span></div>
+            <div class="stat__label">Кейсов в портфолио</div>
           </div>
           <div class="stat" data-reveal>
             <div class="stat__num"><span class="stat__static">5 → </span><span data-count="1" data-suffix=" день">0</span></div>
@@ -70,17 +73,6 @@
           <div class="stat" data-reveal>
             <div class="stat__num"><span data-count="15" data-prefix="−" data-suffix="%">0</span></div>
             <div class="stat__label">Просроченная дебиторская задолженность</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="container about__inner">
-          <h2 class="section__title" id="about-title">О себе</h2>
-          <div class="about__text">
-            <p class="about__lead">Бизнес-аналитик с техническим образованием и 10-летним предпринимательским опытом в оптовой торговле и производстве.</p>
-            <p>Десять лет ведения собственного бизнеса научили главному: сильный результат рождается там, где найдено тонкое место в процессе — и превращено в точку роста. Я знаю, как устроены бизнес-процессы изнутри и что действительно важно для бизнеса, а техническое образование помогает заранее видеть ограничения решений и подходящий стек — и учитывать это ещё на этапе обсуждения с бизнесом, а не после первой итерации разработки.</p>
-            <p>На практике это сбор и формализация требований, моделирование процессов (BPMN, UML, User Story, Use Case), внедрение учётных систем (1С:УТ, 1С:УНФ) и оптимизация операционной деятельности. Активно использую AI-инструменты — от прототипирования до анализа.</p>
           </div>
         </div>
       </section>
@@ -145,6 +137,187 @@
         </div>
       </section>
 
+      <section class="section cases" id="cases" aria-labelledby="cases-title">
+        <div class="container">
+          <div class="cases__head">
+            <h2 class="section__title" id="cases-title">Кейсы</h2>
+            <a class="btn btn--secondary cases__artifacts-btn" href="#artifacts">Все артефакты</a>
+          </div>
+          <div class="cases__list">
+            <article class="case" id="case-1" data-reveal>
+              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-1-body">
+                <div class="case__head-text">
+                  <h3 class="case__title">Веб-система для НКО</h3>
+                  <p class="case__line">Единое пространство для участников НКО: учёт, пожертвования, чат, афиша мероприятий.</p>
+                  <ul class="tags tags--inline">
+                    <li class="tag">CJM</li>
+                    <li class="tag">USM</li>
+                    <li class="tag">User Story</li>
+                    <li class="tag">Прототипирование</li>
+                  </ul>
+                </div>
+                <span class="case__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="case__body" id="case-1-body">
+                <div class="case__body-inner">
+                  <p><span class="case__label">Задача</span>Единое пространство для участников НКО: учёт участников, сбор пожертвований, общий чат и личные сообщения, рейтинг физической активности, онлайн-психологический тест, афиша офлайн-мероприятий и учёт явки.</p>
+                  <p><span class="case__label">Роль</span>Бизнес-аналитик в команде проектной аналитики (3 BA, PM, PdM).</p>
+                  <p><span class="case__label">Что сделал</span>Анализ целевой аудитории и архетипов, CJM для ключевых сценариев, участие в формировании MVP-скоупа и приоритизации по MoSCoW, участие в написании и приоритизации User Stories и сборке USM (командный артефакт), контроль сроков и статусов BA-задач, проверка качества артефактов, координация версий документов, динамический прототип (собран AI-инструментами).</p>
+                  <p><span class="case__label">Результат</span>MVP-скоуп зафиксирован, заказчик взял проект в работу после демонстрации прототипа. Сейчас проект передан команде дизайнеров.</p>
+                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
+                    <a class="artifact-link" href="assets/CJMNKO.pdf" target="_blank" rel="noopener">CJM (PDF)</a>
+                    <a class="artifact-link" href="https://vvfromfeo-netizen.github.io/gard_demo/" target="_blank" rel="noopener">Динамический прототип</a>
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" id="case-2" data-reveal>
+              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-2-body">
+                <div class="case__head-text">
+                  <h3 class="case__title">Telegram-бот для автоматизации расчётов (арендодатель ↔ арендатор)</h3>
+                  <p class="case__line">Расчёт коммуналки, контроль сроков и учёт взаиморасчётов — без ручных таблиц.</p>
+                  <ul class="tags tags--inline">
+                    <li class="tag">Node.js</li>
+                    <li class="tag">AI-прототипирование</li>
+                    <li class="tag">Telegram Bot API</li>
+                  </ul>
+                </div>
+                <span class="case__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="case__body" id="case-2-body">
+                <div class="case__body-inner">
+                  <p><span class="case__label">Задача</span>Убрать ручной учёт: расчёт коммуналки по показаниям счётчиков, контроль сроков оплаты и сдачи показаний, учёт взаиморасчётов.</p>
+                  <p><span class="case__label">Роль</span>Продакт-менеджер / бизнес-аналитик / вайбкодер</p>
+                  <p><span class="case__label">Что сделал</span>Разработал концепцию, пользовательские сценарии, функциональные требования и нефункциональные, стек, разработка прошла с AI-инструментами (DeepSeek, opencode, bolt.new), так же составлена пользовательская инструкция и проведено тестирование.</p>
+                  <p><span class="case__label">Как работает</span>Арендодатель добавляет арендатора, указывает тарифы на коммуналку, сумму аренды. Арендатор вводит показания после бот рассчитывает сумму оплаты. При получении оплаты отмечает её, баланс обновляется, история начислений и оплат хранится в боте.</p>
+                  <p><span class="case__label">Результат</span>Бот развёрнут на платном хостинге, используется небольшой группой пользователей. Ручной учёт исключён, баланс и история доступны быстро.</p>
+                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
+                    <a class="artifact-link" href="https://t.me/roboarenda_bot" target="_blank" rel="noopener">Открыть бота в Telegram (@roboarenda_bot)</a>
+                    <!-- ВСТАВЬТЕ ССЫЛКУ НА РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ ЗДЕСЬ (например, assets/userguide.pdf) -->
+                    <a class="artifact-link" href="#" target="_blank" rel="noopener">Руководство пользователя (PDF)</a>
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" id="case-3" data-reveal>
+              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-3-body">
+                <div class="case__head-text">
+                  <h3 class="case__title">Telegram-бот-консьерж для сети мини-отелей</h3>
+                  <p class="case__line">Уборка, гид по городу, связь с администратором и сбор обратной связи — в одном боте.</p>
+                  <ul class="tags tags--inline">
+                    <li class="tag">Сбор требований</li>
+                    <li class="tag">Проектирование сценариев</li>
+                    <li class="tag">USM</li>
+                    <li class="tag">UML</li>
+                    <li class="tag">BPMN</li>
+                    <li class="tag">Отчёт об обследовании</li>
+                  </ul>
+                </div>
+                <span class="case__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="case__body" id="case-3-body">
+                <div class="case__body-inner">
+                  <p><span class="case__label">Задача</span>Автоматизировать типовые коммуникации постояльцев с отелем: уборка номера, гид по городу, связь с администратором, сбор обратной связи.</p>
+                  <p><span class="case__label">Анализ и проектирование решения</span>Сбор требований (глубинное интервью с владельцем сети, наблюдение за процессами, интервью с постояльцами), определение целевой аудитории, составлен отчёт об обследовании, проектирование сценариев, архитектура решения и выбор стека, составление USM, BPMN, UML.</p>
+                  <p><span class="case__label">Что сделано</span>Спроектирован сценарий бота (меню с кнопками), подготовлена документация по решению. Проектирование заняло 2 недели.</p>
+                  <p><span class="case__label">Результат</span>Решение спроектировано под задачи двух бутик-отелей: автоматизация типовых коммуникаций и сбор обратной связи. Документация передана заказчику для реализации.</p>
+                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
+                    <a class="artifact-link" href="assets/hoteldoc.pdf" target="_blank" rel="noopener">Отчёт об обследовании (PDF)</a>
+                    <a class="artifact-link" href="assets/Bpmnhotel1.svg" target="_blank" rel="noopener">BPMN AS-IS</a>
+                    <a class="artifact-link" href="assets/bpmnhotel2.svg" target="_blank" rel="noopener">BPMN TO-BE</a>
+                    <a class="artifact-link" href="assets/MVPER.svg" target="_blank" rel="noopener">ER-диаграмма</a>
+                    <a class="artifact-link" href="assets/USM_hotel.pdf" target="_blank" rel="noopener">USM (PDF)</a>
+                    <a class="artifact-link" href="assets/UMLBotState.jpg" target="_blank" rel="noopener">UML State: проживание</a>
+                    <a class="artifact-link" href="assets/UMLbot2state.jpg" target="_blank" rel="noopener">UML State: номер</a>
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" id="case-4" data-reveal>
+              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-4-body">
+                <div class="case__head-text">
+                  <h3 class="case__title">Хакатон Samokat: поиск рецептов по продуктам в холодильнике</h3>
+                  <p class="case__line">Гипотеза роста Retention Rate: рецепты из того, что уже есть в холодильнике.</p>
+                  <ul class="tags tags--inline">
+                    <li class="tag">Конкурентный анализ</li>
+                    <li class="tag">BPMN</li>
+                    <li class="tag">ТЗ (ГОСТ 34)</li>
+                  </ul>
+                </div>
+                <span class="case__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="case__body" id="case-4-body">
+                <div class="case__body-inner">
+                  <p><span class="case__label">Контекст</span>Онлайн-хакатон Samokat, 4 дня, 4 команды, жюри — независимый представитель Яндекса. Команда полностью из бизнес-аналитиков, я — лидер команды.</p>
+                  <p><span class="case__label">Задача</span>Повысить Retention Rate через переработку раздела «Рецепты».</p>
+                  <p><span class="case__label">Что сделал</span>Конкурентный анализ раздела «Рецепты» у игроков рынка; сформулировал гипотезу — поиск рецептов по продуктам, которые уже есть в холодильнике, чтобы готовить с минимальными допокупками; обосновал решение перед командой и экспертами; как лидер — следил, чтобы все артефакты относились к одному решению, а не к разным трактовкам участников.</p>
+                  <p><span class="case__label">Результат</span>Решение защищено перед экспертами как гипотеза роста удержания пользователей. В репозитории — ТЗ, BPMN to-be процесса и ER-диаграмма.</p>
+                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
+                    <a class="artifact-link" href="https://github.com/vvfromfeo-netizen/samokat_recipes_service" target="_blank" rel="noopener">Репозиторий samokat_recipes_service</a>
+                    <a class="artifact-link" href="assets/waterfalldoc.pdf" target="_blank" rel="noopener">ТЗ (PDF)</a>
+                    <a class="artifact-link" href="assets/bpmnSamokat.png" target="_blank" rel="noopener">BPMN TO-BE (PNG)</a>
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" id="case-5" data-reveal>
+              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-5-body">
+                <div class="case__head-text">
+                  <h3 class="case__title">Сайт-портфолио как артефакт BA</h3>
+                  <p class="case__line">Этот сайт спроектирован и собран мной — как демонстрация BA-подхода к собственному продукту.</p>
+                  <ul class="tags tags--inline">
+                    <li class="tag">BRD</li>
+                    <li class="tag">Матрица трассировки</li>
+                    <li class="tag">AI-инструменты</li>
+                  </ul>
+                </div>
+                <span class="case__icon" aria-hidden="true">+</span>
+              </button>
+              <div class="case__body" id="case-5-body">
+                <div class="case__body-inner">
+                  <p><span class="case__label">Задача</span>Спроектировать и реализовать продающий сайт-портфолио бизнес-аналитика, демонстрирующий профессиональные навыки, кейсы и подход к работе.</p>
+                  <p><span class="case__label">Роль</span>Аналитик требований, проектировщик и разработчик одновременно: сбор требований, формализация в BRD, матрица трассировки, проектирование UX, реализация на HTML/CSS/JS с AI-инструментами.</p>
+                  <p><span class="case__label">Что сделал</span>Собрал требования к сайту как к продукту, сформировал мини-BRD, составил матрицу трассировки требований, спроектировал структуру и визуальный язык, реализовал сайт с нуля.</p>
+                  <p><span class="case__label">Результат</span>Сайт работает, адаптивен, оптимизирован. Кейсы и артефакты структурированы и доступны. Так же для принятия обоснованных продуктовых решений внедрена аналитика с помощью Яндекс Метрики: отслеживаются ключевые метрики вовлечённости, конверсии и поведения пользователей.</p>
+                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
+                    <a class="artifact-link" href="assets/MiniBRD.pdf" target="_blank" rel="noopener">Mini BRD (PDF)</a>
+                    <a class="artifact-link" href="assets/MR1.pdf" target="_blank" rel="noopener">Матрица трассировки требований (PDF)</a>
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section artifacts" id="artifacts" aria-labelledby="artifacts-title">
+        <div class="container">
+          <h2 class="section__title" id="artifacts-title">Артефакты</h2>
+          <div class="artifacts__controls">
+            <input class="artifacts__search" id="artifactsSearch" type="search" placeholder="Поиск по названию артефакта..." aria-label="Поиск артефактов" />
+            <div class="artifacts__tags" id="artifactsTags"></div>
+          </div>
+          <p class="artifacts__count" id="artifactsCount"></p>
+          <div class="artifacts__grid" id="artifactsGrid"></div>
+          <p class="artifacts__empty" id="artifactsEmpty" hidden>Ничего не найдено</p>
+        </div>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="container about__inner">
+          <h2 class="section__title" id="about-title">О себе</h2>
+          <div class="about__text">
+            <p class="about__lead">Бизнес-аналитик с техническим образованием и 10-летним предпринимательским опытом в оптовой торговле и производстве.</p>
+            <p>Десять лет ведения собственного бизнеса научили главному: сильный результат рождается там, где найдено тонкое место в процессе — и превращено в точку роста. Я знаю, как устроены бизнес-процессы изнутри и что действительно важно для бизнеса, а техническое образование помогает заранее видеть ограничения решений и подходящий стек — и учитывать это ещё на этапе обсуждения с бизнесом, а не после первой итерации разработки.</p>
+            <p>На практике это сбор и формализация требований, моделирование процессов (BPMN, UML, User Story, Use Case), внедрение учётных систем (1С:УТ, 1С:УНФ) и оптимизация операционной деятельности. Активно использую AI-инструменты — от прототипирования до анализа.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section career" id="career" aria-labelledby="career-title">
         <div class="container">
           <h2 class="section__title" id="career-title">Карьера</h2>
@@ -194,123 +367,6 @@
               </article>
             </li>
           </ol>
-        </div>
-      </section>
-
-      <section class="section cases" id="cases" aria-labelledby="cases-title">
-        <div class="container">
-          <h2 class="section__title" id="cases-title">Кейсы</h2>
-          <div class="cases__list">
-            <article class="case" id="case-1" data-reveal>
-              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-1-body">
-                <div class="case__head-text">
-                  <h3 class="case__title">Веб-система для НКО</h3>
-                  <p class="case__line">Единое пространство для участников НКО: учёт, пожертвования, чат, афиша мероприятий.</p>
-                  <ul class="tags tags--inline">
-                    <li class="tag">CJM</li>
-                    <li class="tag">USM</li>
-                    <li class="tag">MoSCoW</li>
-                    <li class="tag">User Story</li>
-                    <li class="tag">Прототипирование</li>
-                  </ul>
-                </div>
-                <span class="case__icon" aria-hidden="true">+</span>
-              </button>
-              <div class="case__body" id="case-1-body">
-                <div class="case__body-inner">
-                  <p><span class="case__label">Задача</span>Единое пространство для участников НКО: учёт участников, сбор пожертвований, общий чат и личные сообщения, рейтинг физической активности, онлайн-психологический тест, афиша офлайн-мероприятий и учёт явки.</p>
-                  <p><span class="case__label">Роль</span>Бизнес-аналитик в команде проектной аналитики (3 BA, PM, PdM). Реальный заказчик.</p>
-                  <p><span class="case__label">Что сделал</span>Анализ целевой аудитории и архетипов, CJM для ключевых сценариев, участие в формировании MVP-скоупа и приоритизации по MoSCoW, участие в написании и приоритизации User Stories и сборке USM (командный артефакт), контроль сроков и статусов BA-задач, проверка качества артефактов, координация версий документов, динамический прототип (собран AI-инструментами).</p>
-                  <p><span class="case__label">Результат</span>MVP-скоуп зафиксирован, заказчик взял проект в работу после демонстрации прототипа. Сейчас проект передан команде дизайнеров.</p>
-                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
-                    <a href="#" data-placeholder="cjm">CJM</a>,
-                    <a href="https://github.com/vvfromfeo-netizen/gard_demo" target="_blank" rel="noopener">Динамический прототип</a>
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-2" data-reveal>
-              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-2-body">
-                <div class="case__head-text">
-                  <h3 class="case__title">Telegram-бот для автоматизации расчётов (арендодатель ↔ арендатор)</h3>
-                  <p class="case__line">Расчёт коммуналки, контроль сроков и учёт взаиморасчётов — без ручных таблиц.</p>
-                  <ul class="tags tags--inline">
-                    <li class="tag">Node.js</li>
-                    <li class="tag">AI-прототипирование</li>
-                    <li class="tag">Telegram Bot API</li>
-                  </ul>
-                </div>
-                <span class="case__icon" aria-hidden="true">+</span>
-              </button>
-              <div class="case__body" id="case-2-body">
-                <div class="case__body-inner">
-                  <p><span class="case__label">Задача</span>Убрать ручной учёт: расчёт коммуналки по показаниям счётчиков, контроль сроков оплаты и сдачи показаний, учёт взаиморасчётов.</p>
-                  <p><span class="case__label">Роль</span>Концепция, целевая аудитория, пользовательские сценарии, функциональные требования, стек, реализация прототипа с AI-инструментами (DeepSeek, opencode, bolt.new).</p>
-                  <p><span class="case__label">Как работает</span>Арендодатель добавляет арендатора, указывает тариф и квартплату; получает уведомления, вводит показания — бот рассчитывает сумму; при получении оплаты отмечает её, баланс обновляется; история расчётов хранится в боте.</p>
-                  <p><span class="case__label">Результат</span>Бот развёрнут на платном хостинге, используется небольшой группой пользователей. Ручной учёт исключён, баланс и история доступны быстро.</p>
-                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
-                    <a href="#" data-placeholder="bot-screens">Скриншоты</a>,
-                    <a href="#" data-placeholder="bot-link">Открыть бота в Telegram</a>
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-3" data-reveal>
-              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-3-body">
-                <div class="case__head-text">
-                  <h3 class="case__title">Telegram-бот-консьерж для сети мини-отелей</h3>
-                  <p class="case__line">Уборка, гид по городу, связь с администратором и сбор обратной связи — в одном боте.</p>
-                  <ul class="tags tags--inline">
-                    <li class="tag">Сбор требований</li>
-                    <li class="tag">Проектирование сценариев</li>
-                    <li class="tag">Node.js</li>
-                    <li class="tag">SQLite</li>
-                  </ul>
-                </div>
-                <span class="case__icon" aria-hidden="true">+</span>
-              </button>
-              <div class="case__body" id="case-3-body">
-                <div class="case__body-inner">
-                  <p><span class="case__label">Задача</span>Автоматизировать типовые коммуникации постояльцев с отелем: уборка номера, гид по городу, связь с администратором, сбор обратной связи.</p>
-                  <p><span class="case__label">Роль</span>Сбор требований (интервью с владельцами отелей, наблюдение за процессами, интервью с пользователями), определение целевой аудитории, проектирование сценариев, архитектура решения и выбор стека, проектирование сбора обратной связи (ответы сохраняются в БД, владелец просматривает их).</p>
-                  <p><span class="case__label">Что сделано</span>Спроектирован сценарий бота (меню с кнопками), подготовлена документация по решению. Проектирование заняло 2 недели.</p>
-                  <p><span class="case__label">Результат</span>Решение спроектировано под задачи двух бутик-отелей: автоматизация типовых коммуникаций и сбор обратной связи. Документация передана заказчику для реализации.</p>
-                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
-                    <a href="#" data-placeholder="docs">Схема сценариев / фрагменты документации</a>
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" id="case-4" data-reveal>
-              <button class="case__head" type="button" aria-expanded="false" aria-controls="case-4-body">
-                <div class="case__head-text">
-                  <h3 class="case__title">Хакатон Samokat: поиск рецептов по продуктам в холодильнике</h3>
-                  <p class="case__line">Гипотеза роста Retention Rate: рецепты из того, что уже есть в холодильнике.</p>
-                  <ul class="tags tags--inline">
-                    <li class="tag">Конкурентный анализ</li>
-                    <li class="tag">BPMN</li>
-                    <li class="tag">UML (ER-диаграмма)</li>
-                    <li class="tag">Гипотезы роста</li>
-                  </ul>
-                </div>
-                <span class="case__icon" aria-hidden="true">+</span>
-              </button>
-              <div class="case__body" id="case-4-body">
-                <div class="case__body-inner">
-                  <p><span class="case__label">Контекст</span>Онлайн-хакатон Samokat, 4 дня, 4 команды, жюри — независимый представитель Яндекса. Команда полностью из бизнес-аналитиков, я — лидер команды.</p>
-                  <p><span class="case__label">Задача</span>Повысить Retention Rate через переработку раздела «Рецепты».</p>
-                  <p><span class="case__label">Что сделал</span>Конкурентный анализ раздела «Рецепты» у игроков рынка; сформулировал гипотезу — поиск рецептов по продуктам, которые уже есть в холодильнике, чтобы готовить с минимальными допокупками; обосновал решение перед командой и экспертами; как лидер — следил, чтобы все артефакты относились к одному решению, а не к разным трактовкам участников.</p>
-                  <p><span class="case__label">Результат</span>Решение защищено перед экспертами как гипотеза роста удержания пользователей. В репозитории — ТЗ, BPMN to-be процесса и ER-диаграмма.</p>
-                  <p class="case__artifacts"><span class="case__label">Артефакты:</span>
-                    <a href="https://github.com/vvfromfeo-netizen/samokat_recipes_service" target="_blank" rel="noopener">Репозиторий samokat_recipes_service</a>
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 

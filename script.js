@@ -233,6 +233,125 @@
     onScrollTop();
   }
 
+  /* ============ Artifacts filter ============ */
+  var artifactsGrid = document.getElementById("artifactsGrid");
+  var artifactsSearch = document.getElementById("artifactsSearch");
+  var artifactsTags = document.getElementById("artifactsTags");
+  var artifactsCount = document.getElementById("artifactsCount");
+  var artifactsEmpty = document.getElementById("artifactsEmpty");
+
+  if (artifactsGrid) {
+    var allArtifacts = [];
+    var allTags = {};
+    var activeTag = null;
+
+    Array.prototype.forEach.call(document.querySelectorAll(".case"), function (caseEl) {
+      var caseTitle = caseEl.querySelector(".case__title");
+      var caseName = caseTitle ? caseTitle.textContent : "";
+      var caseTags = [];
+      Array.prototype.forEach.call(caseEl.querySelectorAll(".tags--inline .tag"), function (t) {
+        caseTags.push(t.textContent);
+      });
+      Array.prototype.forEach.call(caseEl.querySelectorAll(".artifact-link"), function (link) {
+        var name = link.textContent.trim();
+        var href = link.getAttribute("href");
+        allArtifacts.push({
+          name: name,
+          href: href,
+          caseName: caseName,
+          tags: caseTags.slice(),
+          el: link
+        });
+        caseTags.forEach(function (tag) {
+          if (!allTags[tag]) allTags[tag] = 0;
+          allTags[tag]++;
+        });
+      });
+    });
+
+    var tagKeys = Object.keys(allTags).sort();
+
+    function renderTags() {
+      if (!artifactsTags) return;
+      artifactsTags.innerHTML = "";
+      var allBtn = document.createElement("button");
+      allBtn.className = "filter-tag is-active";
+      allBtn.textContent = "Все";
+      allBtn.setAttribute("data-tag", "");
+      allBtn.addEventListener("click", function () {
+        activeTag = null;
+        updateActiveTag(this);
+        renderGrid();
+      });
+      artifactsTags.appendChild(allBtn);
+      tagKeys.forEach(function (tag) {
+        var btn = document.createElement("button");
+        btn.className = "filter-tag";
+        btn.textContent = tag + " (" + allTags[tag] + ")";
+        btn.setAttribute("data-tag", tag);
+        btn.addEventListener("click", function () {
+          activeTag = tag;
+          updateActiveTag(btn);
+          renderGrid();
+        });
+        artifactsTags.appendChild(btn);
+      });
+    }
+
+    function updateActiveTag(clickedBtn) {
+      Array.prototype.forEach.call(artifactsTags.querySelectorAll(".filter-tag"), function (b) {
+        b.classList.remove("is-active");
+      });
+      clickedBtn.classList.add("is-active");
+    }
+
+    function renderGrid() {
+      if (!artifactsGrid) return;
+      var query = artifactsSearch ? artifactsSearch.value.toLowerCase().trim() : "";
+      var filtered = allArtifacts.filter(function (a) {
+        var matchesTag = !activeTag || a.tags.indexOf(activeTag) !== -1;
+        var matchesQuery = !query || a.name.toLowerCase().indexOf(query) !== -1 || a.caseName.toLowerCase().indexOf(query) !== -1;
+        return matchesTag && matchesQuery;
+      });
+
+      artifactsGrid.innerHTML = "";
+      filtered.forEach(function (a) {
+        var card = document.createElement("a");
+        card.className = "artifact-card";
+        card.href = a.href;
+        if (a.href && a.href.indexOf("http") === 0) {
+          card.target = "_blank";
+          card.rel = "noopener";
+        } else {
+          card.target = "_blank";
+          card.rel = "noopener";
+        }
+        var tagsHtml = a.tags.map(function (t) {
+          return '<span class="artifact-card__tag">' + t + "</span>";
+        }).join("");
+        card.innerHTML =
+          '<div class="artifact-card__name">' + a.name + "</div>" +
+          '<div class="artifact-card__case">' + a.caseName + "</div>" +
+          '<div class="artifact-card__tags">' + tagsHtml + "</div>";
+        artifactsGrid.appendChild(card);
+      });
+
+      if (artifactsCount) {
+        artifactsCount.textContent = "Найдено: " + filtered.length;
+      }
+      if (artifactsEmpty) {
+        artifactsEmpty.hidden = filtered.length > 0;
+      }
+    }
+
+    if (artifactsSearch) {
+      artifactsSearch.addEventListener("input", renderGrid);
+    }
+
+    renderTags();
+    renderGrid();
+  }
+
   /* ============ Copy email ============ */
   var emailLink = document.querySelector('a[href^="mailto:v.v.fromfeo@gmail.com"]');
   var toast = document.getElementById("toast");
