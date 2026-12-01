@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F5F7"/>
+      <stop offset="100%" stop-color="#E5E5EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="160" cy="124" r="50" fill="#2C2C34" opacity="0.12"/>
+  <path d="M84 268c0-42 34-72 76-72s76 30 76 72" fill="#2C2C34" opacity="0.12"/>
+  <text x="50%" y="306" text-anchor="middle"
+        font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif"
+        font-size="13" font-weight="500" fill="#5A5A5A" letter-spacing="0.5">Вадим Пронский</text>
+</svg>
