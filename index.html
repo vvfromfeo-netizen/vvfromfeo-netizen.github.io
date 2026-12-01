@@ -15,10 +15,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/style.css" />
-    <!-- Yandex.Metrika counter: вставить код счётчика здесь -->
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114767673', 'ym');
+        ym(114767673, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <!-- /Yandex.Metrika counter -->
     <title>Вадим Пронский — бизнес-аналитик | Портфолио</title>
   </head>
   <body id="top">
+    <noscript><div><img src="https://mc.yandex.ru/watch/114767673" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <header class="header" id="header">
       <div class="container header__inner">
         <a class="header__brand" href="#top">Вадим Пронский</a>
@@ -27,9 +38,10 @@
           <a class="nav__link" href="#cases">Кейсы</a>
           <a class="nav__link" href="#about">О себе</a>
           <a class="nav__link" href="#career">Карьера</a>
-          <a class="nav__link" href="#contacts">Контакты</a>
+          <a class="nav__link nav__link--contacts" href="#contacts">Контакты</a>
         </nav>
         <div class="header__actions">
+          <a class="btn btn--outline header__contacts" href="#contacts">Контакты</a>
           <a class="btn btn--accent header__resume" href="https://hh.ru/resume/d55b49afff0ba1971a0039ed1f575734627568" target="_blank" rel="noopener">Скачать резюме</a>
         </div>
         <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
@@ -43,7 +55,7 @@
     <main>
       <section class="section hero" id="top-hero" aria-labelledby="hero-title">
         <div class="container hero__inner">
-          <img class="hero__photo" src="assets/photo.jpg" alt="Вадим Пронский" width="320" height="320" loading="lazy" />
+          <img class="hero__photo" src="assets/photo.svg" alt="Вадим Пронский" width="650" height="1000" loading="lazy" />
           <div class="hero__content">
             <h1 class="hero__title" id="hero-title">Вадим Пронский</h1>
             <p class="hero__subtitle">Бизнес-аналитик с техническим бэкграундом</p>
@@ -296,14 +308,21 @@
 
       <section class="section artifacts" id="artifacts" aria-labelledby="artifacts-title">
         <div class="container">
-          <h2 class="section__title" id="artifacts-title">Артефакты</h2>
-          <div class="artifacts__controls">
-            <input class="artifacts__search" id="artifactsSearch" type="search" placeholder="Поиск по названию артефакта..." aria-label="Поиск артефактов" />
-            <div class="artifacts__tags" id="artifactsTags"></div>
+          <button class="artifacts__head" id="artifactsHead" type="button" aria-expanded="false" aria-controls="artifactsBody">
+            <h2 class="section__title" id="artifacts-title">Артефакты</h2>
+            <span class="case__icon" aria-hidden="true">+</span>
+          </button>
+          <div class="artifacts__body" id="artifactsBody">
+            <div class="artifacts__body-inner">
+              <div class="artifacts__controls">
+                <input class="artifacts__search" id="artifactsSearch" type="search" placeholder="Поиск по названию артефакта..." aria-label="Поиск артефактов" />
+                <div class="artifacts__tags" id="artifactsTags"></div>
+              </div>
+              <p class="artifacts__count" id="artifactsCount"></p>
+              <div class="artifacts__grid" id="artifactsGrid"></div>
+              <p class="artifacts__empty" id="artifactsEmpty" hidden>Ничего не найдено</p>
+            </div>
           </div>
-          <p class="artifacts__count" id="artifactsCount"></p>
-          <div class="artifacts__grid" id="artifactsGrid"></div>
-          <p class="artifacts__empty" id="artifactsEmpty" hidden>Ничего не найдено</p>
         </div>
       </section>
 

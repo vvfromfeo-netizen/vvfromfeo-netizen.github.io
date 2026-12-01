@@ -233,6 +233,43 @@
     onScrollTop();
   }
 
+  /* ============ Artifacts section toggle ============ */
+  var artifactsHead = document.getElementById("artifactsHead");
+  var artifactsBody = document.getElementById("artifactsBody");
+
+  function closeArtifacts() {
+    if (!artifactsHead || !artifactsBody) return;
+    artifactsHead.setAttribute("aria-expanded", "false");
+    artifactsHead.querySelector(".case__icon").textContent = "+";
+    artifactsBody.style.maxHeight = "0";
+  }
+  function openArtifacts() {
+    if (!artifactsHead || !artifactsBody) return;
+    artifactsHead.setAttribute("aria-expanded", "true");
+    artifactsHead.querySelector(".case__icon").textContent = "−";
+    artifactsBody.style.maxHeight = artifactsBody.scrollHeight + "px";
+  }
+
+  if (artifactsHead && artifactsBody) {
+    artifactsHead.addEventListener("click", function () {
+      if (artifactsHead.getAttribute("aria-expanded") === "true") closeArtifacts();
+      else openArtifacts();
+    });
+    window.addEventListener("resize", function () {
+      if (artifactsHead.getAttribute("aria-expanded") === "true") {
+        artifactsBody.style.maxHeight = artifactsBody.scrollHeight + "px";
+      }
+    });
+  }
+
+  /* "Все артефакты" button: scroll to and expand the section */
+  var casesArtifactsBtn = document.querySelector(".cases__artifacts-btn");
+  if (casesArtifactsBtn) {
+    casesArtifactsBtn.addEventListener("click", function () {
+      openArtifacts();
+    });
+  }
+
   /* ============ Artifacts filter ============ */
   var artifactsGrid = document.getElementById("artifactsGrid");
   var artifactsSearch = document.getElementById("artifactsSearch");
