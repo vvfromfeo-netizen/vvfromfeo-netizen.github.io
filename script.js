@@ -96,6 +96,42 @@
     }
   });
 
+  /* ============ Career accordion ============ */
+  var careerHeads = Array.prototype.slice.call(document.querySelectorAll(".timeline__head"));
+
+  function closeCareer(head) {
+    head.setAttribute("aria-expanded", "false");
+    var icon = head.querySelector(".timeline__icon");
+    if (icon) icon.textContent = "+";
+    var bodyId = head.getAttribute("aria-controls");
+    var body = bodyId ? document.getElementById(bodyId) : null;
+    if (body) body.style.maxHeight = "0";
+  }
+  function openCareer(head) {
+    head.setAttribute("aria-expanded", "true");
+    var icon = head.querySelector(".timeline__icon");
+    if (icon) icon.textContent = "−";
+    var bodyId = head.getAttribute("aria-controls");
+    var body = bodyId ? document.getElementById(bodyId) : null;
+    if (body) body.style.maxHeight = body.scrollHeight + "px";
+  }
+
+  careerHeads.forEach(function (head) {
+    head.addEventListener("click", function () {
+      if (head.getAttribute("aria-expanded") === "true") closeCareer(head);
+      else openCareer(head);
+    });
+  });
+
+  window.addEventListener("resize", function () {
+    careerHeads.forEach(function (head) {
+      if (head.getAttribute("aria-expanded") !== "true") return;
+      var bodyId = head.getAttribute("aria-controls");
+      var body = bodyId ? document.getElementById(bodyId) : null;
+      if (body) body.style.maxHeight = body.scrollHeight + "px";
+    });
+  });
+
   /* ============ Reveal on scroll (stagger) ============ */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
 
@@ -266,6 +302,21 @@
   var casesArtifactsBtn = document.querySelector(".cases__artifacts-btn");
   if (casesArtifactsBtn) {
     casesArtifactsBtn.addEventListener("click", function () {
+      openArtifacts();
+    });
+  }
+
+  /* Hero "Артефакты" button: expand the section before the anchor jump */
+  var heroArtifactsBtn = document.querySelector(".hero__artifacts");
+  if (heroArtifactsBtn) {
+    heroArtifactsBtn.addEventListener("click", function () {
+      openArtifacts();
+    });
+  }
+
+  /* Direct link to #artifacts (e.g. back from the PDF viewer): open the section */
+  if (window.location.hash === "#artifacts") {
+    window.requestAnimationFrame(function () {
       openArtifacts();
     });
   }

@@ -595,6 +595,38 @@ a:hover { color: var(--color-accent-hover); }
 }
 .timeline__list li::marker { color: var(--color-accent); }
 
+.timeline__head {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.timeline__head-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.timeline__icon { margin-top: 2px; }
+.timeline__head[aria-expanded="true"] .timeline__icon {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+.timeline__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s var(--ease-out);
+}
+.timeline__body-inner { padding-top: 4px; }
+
 /* ---------- Cases ---------- */
 .cases__head {
   display: flex;
