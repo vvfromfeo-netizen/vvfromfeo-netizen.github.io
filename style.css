@@ -62,6 +62,7 @@ a:hover { color: var(--color-accent-hover); }
 
 /* ---------- Header ---------- */
 .header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -108,6 +109,7 @@ a:hover { color: var(--color-accent-hover); }
   padding: 4px 0;
 }
 .nav__link:hover { color: var(--color-text); }
+.nav__link--resume { display: none; }
 .header__actions {
   display: none;
   gap: 10px;
@@ -174,14 +176,15 @@ a:hover { color: var(--color-accent-hover); }
     border-bottom: 1px solid var(--color-surface);
   }
   .nav__link:last-child { border-bottom: none; }
-  .nav__link--contacts { display: none; }
+  .nav__link--contacts { display: block; }
+  .nav__link--resume { display: block; }
   .header__actions { display: flex; gap: 6px; }
-  .header__contacts,
-  .header__resume {
+  .header .header__contacts {
     display: inline-flex;
     padding: 6px 10px;
     font-size: 12.5px;
   }
+  .header .header__resume { display: none; }
 }
 
 /* ---------- Buttons ---------- */
@@ -262,7 +265,7 @@ a:hover { color: var(--color-accent-hover); }
   margin-left: auto;
   margin-right: auto;
 }
-.hero__actions { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; max-width: 320px; }
+.hero__actions { margin-top: 28px; margin-left: auto; margin-right: auto; display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; max-width: 320px; }
 .hero__actions .btn { width: 100%; text-align: center; }
 
 /* ---------- Stats ---------- */
@@ -885,6 +888,12 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   .contacts__list li { padding: 22px 24px; }
 
   .footer__inner { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav { gap: 16px; }
+  .header .header__resume { display: none; }
+  .nav__link--resume { display: block; }
 }
 
 @media (min-width: 1024px) {
