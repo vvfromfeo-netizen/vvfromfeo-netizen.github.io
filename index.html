@@ -10,11 +10,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/og-image.svg" />
     <meta property="og:locale" content="ru_RU" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="style.css" />
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -39,6 +39,7 @@
           <a class="nav__link" href="#about">О себе</a>
           <a class="nav__link" href="#career">Карьера</a>
           <a class="nav__link nav__link--contacts" href="#contacts">Контакты</a>
+          <a class="nav__link nav__link--resume" href="https://hh.ru/resume/d55b49afff0ba1971a0039ed1f575734627568" target="_blank" rel="noopener">Скачать резюме</a>
         </nav>
         <div class="header__actions">
           <a class="btn btn--outline header__contacts" href="#contacts">Контакты</a>
@@ -100,6 +101,7 @@
                 <li class="tag">BPMN</li>
                 <li class="tag">UML</li>
                 <li class="tag">IDEF0</li>
+                <li class="tag">EPC</li>
                 <li class="tag">User Story</li>
                 <li class="tag">Use Case</li>
                 <li class="tag">User Story Mapping</li>
@@ -125,6 +127,7 @@
                 <li class="tag">Figma</li>
                 <li class="tag">Atlassian Jira</li>
                 <li class="tag">Camunda</li>
+                <li class="tag">Business Studio</li>
                 <li class="tag">SQL</li>
                 <li class="tag">MS Excel</li>
                 <li class="tag">1С:Управление торговлей</li>
@@ -208,6 +211,7 @@
                   <ul class="tags tags--inline">
                     <li class="tag">Node.js</li>
                     <li class="tag">AI-прототипирование</li>
+                    <li class="tag">EPC</li>
                     <li class="tag">Telegram Bot API</li>
                   </ul>
                 </div>
@@ -222,8 +226,8 @@
                   <p><span class="case__label">Результат</span>Бот развёрнут на платном хостинге и используется небольшим кругом реальных пользователей. Ручной учёт исключён. Текущий баланс и история операций доступны за 15 секунд — без ручного поиска по записям.</p>
                   <p class="case__artifacts"><span class="case__label">Артефакты:</span>
                     <a class="artifact-link" href="https://t.me/roboarenda_bot" target="_blank" rel="noopener">Открыть бота в Telegram (@roboarenda_bot)</a>
-                    <!-- ВСТАВЬТЕ ССЫЛКУ НА РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ ЗДЕСЬ (например, assets/userguide.pdf) -->
-                    <a class="artifact-link" href="#" target="_blank" rel="noopener">Руководство пользователя (PDF)</a>
+                    <a class="artifact-link" href="https://github.com/vvfromfeo-netizen/bot/blob/main/docs/03-guide-landlord.md" target="_blank" rel="noopener">Инструкция арендодателя (GitHub)</a>
+                    <a class="artifact-link" href="https://github.com/vvfromfeo-netizen/bot/blob/main/docs/diagrams/epc-roboarenda.svg" target="_blank" rel="noopener">EPC-диаграмма (GitHub)</a>
                   </p>
                 </div>
               </div>
@@ -453,6 +457,6 @@
     </button>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden>Скопировано</div>
 
-    <script type="module" src="/script.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
