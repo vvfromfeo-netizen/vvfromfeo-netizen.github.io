@@ -292,14 +292,18 @@
       Array.prototype.forEach.call(caseEl.querySelectorAll(".artifact-link"), function (link) {
         var name = link.textContent.trim();
         var href = link.getAttribute("href");
+        var tagAttr = link.getAttribute("data-tags");
+        var tags = tagAttr
+          ? tagAttr.split("|").map(function (tag) { return tag.trim(); }).filter(Boolean)
+          : caseTags.slice();
         allArtifacts.push({
           name: name,
           href: href,
           caseName: caseName,
-          tags: caseTags.slice(),
+          tags: tags,
           el: link
         });
-        caseTags.forEach(function (tag) {
+        tags.forEach(function (tag) {
           if (!allTags[tag]) allTags[tag] = 0;
           allTags[tag]++;
         });
